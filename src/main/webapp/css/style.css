@@ -1,0 +1,2410 @@
+@charset "UTF-8";
+
+/* =========================
+   Kotoba Note style.css
+   (중복 정리 버전)
+========================= */
+
+:root {
+    --level-main: #e8789a;
+    --level-main-dark: #c9496f;
+    --level-soft: #fdeef2;
+    --level-border: #f1dbe1;
+    --level-text: #333333;
+    --level-sub: #777777;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= COMMON ================= */
+
+html, body {
+    width:100%;
+    min-width:320px;
+}
+
+body{
+    font-family:"Noto Sans KR","Noto Sans JP",sans-serif;
+    background:#fff8fa;
+    color:#444;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+.container{
+    width:calc(100% - 40px);
+    max-width:1200px;
+    margin:50px auto;
+}
+
+.banner{
+    background:linear-gradient(135deg,#fff5f8 0%,#ffeaf1 100%);
+    border-top:1px solid #f5dfe6;
+    border-bottom:1px solid #f5dfe6;
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.banner-text{
+    max-width:700px;
+}
+
+.banner h1{
+    color:#ef6f91;
+    font-size:clamp(2rem, 4vw, 3.2rem);
+    margin-bottom:15px;
+    line-height:1.2;
+}
+
+.banner p{
+    font-size:1.1rem;
+    color:#666;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    margin:50px 0;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    font-size:1.5rem;
+    color:#ef6f91;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.word,
+.reading,
+.meaning,
+.example{
+    text-align:center;
+}
+
+.word{
+    font-size:2.3rem;
+    font-weight:700;
+    color:#444;
+    margin-bottom:12px;
+}
+
+.reading{
+    font-size:1.2rem;
+    color:#ef6f91;
+    margin-bottom:10px;
+}
+
+.meaning{
+    font-size:1.1rem;
+    font-weight:600;
+    color:#666;
+    margin-bottom:12px;
+}
+
+.example{
+    color:#777;
+    line-height:1.7;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+    width:100%;
+    min-height:100px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:0 50px;
+    border-bottom:1px solid #f2dbe2;
+    box-sizing:border-box;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.logo a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    line-height:0;
+}
+
+.logo img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+    display:block;
+    image-rendering:auto;
+    -webkit-image-rendering:auto;
+    filter:contrast(1.04) saturate(1.06);
+    transform:translateZ(0);
+    backface-visibility:hidden;
+}
+
+.logo-text{
+    margin-left:15px;
+    font-size:28px;
+    font-weight:bold;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+}
+
+.logo-text small{
+    display:block;
+    margin-top:5px;
+    font-size:13px;
+    color:#999;
+    font-weight:normal;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex:1;
+    flex-wrap:nowrap;
+    min-width:0;
+    white-space:nowrap;
+}
+
+.menu a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    font-weight:bold;
+    color:#555;
+    white-space:nowrap;
+    line-height:1;
+    height:30px;
+    flex-shrink:0;
+}
+
+.notice-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    line-height:1;
+    letter-spacing:-0.02em;
+    padding-top:0;
+}
+
+.menu a:hover{
+    color:#ef8499;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-shrink:0;
+    margin-left:auto;
+}
+
+.search{
+    display:flex;
+    align-items:center;
+    border:1px solid #e5cfd5;
+    border-radius:25px;
+    overflow:hidden;
+    background:#fff;
+}
+
+.search input{
+    width:220px;
+    height:40px;
+    border:0;
+    padding:0 20px;
+    outline:none;
+    background:transparent;
+}
+
+.search button{
+    width:45px;
+    height:40px;
+    border:0;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+.join-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#ef8499;
+    color:white;
+    padding:12px 22px;
+    border-radius:25px;
+    white-space:nowrap;
+    font-weight:600;
+    transition:all .2s ease;
+    box-shadow:0 8px 18px rgba(239, 132, 153, 0.18);
+}
+
+.join-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 10px 22px rgba(239, 132, 153, 0.25);
+}
+
+.logout-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:#d94b73;
+    border:1.5px solid #f1c7d3;
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:all .2s ease;
+}
+
+.logout-btn:hover{
+    background:#fff5f8;
+    border-color:#ef8499;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(217, 75, 115, 0.12);
+}
+
+/* 로그인 회원명 */
+.user-name{
+    color:#ef6f91;
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.user-name:hover{
+    color:#d94b73;
+}
+
+
+/* ===========================
+   Today Message
+=========================== */
+
+.today-message{
+    width:100%;
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    margin:40px 0;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    border-left:8px solid #d63b3b;
+}
+
+.message-title{
+    font-size:24px;
+    font-weight:bold;
+    color:#d63b3b;
+}
+
+.message-japanese{
+    font-size:36px;
+    font-weight:bold;
+    margin-top:20px;
+    color:#16213e;
+}
+
+.message-korean{
+    font-size:22px;
+    margin-top:15px;
+}
+
+.message-sub{
+    margin-top:20px;
+    color:#777;
+}
+
+
+/* ===== JLPT 등급별 바로가기 ===== */
+
+.level-box {
+    background: #ffffff;
+    border: 1px solid var(--level-border);
+    border-radius: 16px;
+    padding: 28px 30px;
+}
+
+.level-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--level-text);
+    margin-bottom: 20px;
+}
+
+.level-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.level-btn {
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 96px;
+    padding: 16px 12px;
+    background: var(--level-soft);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.level-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--level-main);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.level-name {
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.1;
+    color: var(--level-main-dark);
+}
+
+.level-desc {
+    font-size: 14px;
+    color: var(--level-sub);
+}
+
+.level-btn.current {
+    background: #fde4ec;
+    border-color: var(--level-main);
+    box-shadow: 0 4px 12px rgba(232, 120, 154, 0.18);
+}
+
+.level-btn.current .level-name {
+    color: var(--level-main-dark);
+}
+
+.level-btn.current .level-desc {
+    color: var(--level-main);
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .level-box {
+        padding: 20px 16px;
+    }
+
+    .level-btn {
+        flex: 1 1 calc(50% - 14px);
+    }
+}
+
+
+/* ================= LOGIN / JOIN / PASSWORD ================= */
+
+.login-bg,
+.password-bg{
+    min-height:calc(100vh - 100px);
+    background:linear-gradient(180deg, #fff8fa 0%, #fff3f6 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
+
+.login-card,
+.password-card{
+    width:520px;
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    border:1px solid #f8dfe7;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.login-card{
+    max-width:460px;
+}
+
+.join-card {
+    max-width: 560px;
+}
+
+.login-card h1,
+.password-card h1{
+    text-align:center;
+    color:#ef6f91;
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.login-card p,
+.password-card p{
+    text-align:center;
+    color:#888;
+    margin:10px 0 25px;
+}
+
+.login-card hr,
+.password-card hr{
+    border:0;
+    border-top:1px solid #f2d6de;
+    margin:25px 0;
+}
+
+.line{
+    border-top:1px solid #f2d6de;
+    margin:25px 0;
+}
+
+.login-input,
+.password-input{
+    width:100%;
+    height:55px;
+    border:1px solid #ecd6df;
+    border-radius:28px;
+    padding:0 20px;
+    font-size:16px;
+    margin-bottom:18px;
+    background:#fff;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-input:focus,
+.password-input:focus{
+    border-color:#ef6f91;
+    outline:none;
+    box-shadow:0 0 0 4px rgba(239, 111, 145, 0.08);
+}
+
+.login-option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:0.92rem;
+    color:#666;
+}
+
+.login-option label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#666;
+    font-size:14px;
+}
+
+.login-option a{
+    color:#ef6f91;
+    font-weight:600;
+}
+
+.main-btn,
+.password-btn,
+.update-btn,
+.delete-btn{
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.main-btn,
+.password-btn{
+    width:100%;
+    height:55px;
+    border:0;
+    border-radius:28px;
+    background:linear-gradient(135deg, #ef6f91 0%, #f08aa6 100%);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(239, 111, 145, 0.2);
+}
+
+.main-btn:hover,
+.password-btn:hover,
+.update-btn:hover,
+.delete-btn:hover{
+    transform:translateY(-1px);
+}
+
+.main-btn:hover{
+    box-shadow:0 8px 20px rgba(217, 75, 115, 0.2);
+}
+
+.bottom-link{
+    text-align:center;
+    margin-top:25px;
+    color:#666;
+}
+
+.bottom-link a{
+    color:#ef6f91;
+    font-weight:600;
+}
+
+.join-form {
+    width: 100%;
+}
+
+.password-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.password-form label{
+    font-weight:600;
+    color:#555;
+    margin-top:10px;
+}
+
+.login-select {
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23ef6f91' d='M6 8L0 0h12L6 8z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 20px center;
+    background-size:12px 8px;
+    padding-right:45px;
+    color:#444;
+}
+
+.login-select:focus {
+    border-color:#ef6f91;
+    outline:none;
+    box-shadow:0 0 0 4px rgba(239, 111, 145, 0.08);
+}
+
+
+/* =========================
+   My Page
+========================= */
+
+.mypage-form{
+    width:100%;
+}
+
+.mypage-bg{
+    min-height:calc(100vh - 100px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#fff7fa 0%,#ffeef4 55%,#fffafc 100%);
+}
+
+.mypage-card{
+    width:100%;
+    max-width:760px;
+    padding:42px 48px;
+    background:#fff;
+    border:1px solid #f2dde5;
+    border-radius:24px;
+    box-shadow:0 18px 45px rgba(196,85,121,.12);
+}
+
+.mypage-card h1{
+    margin:0 0 8px;
+    text-align:center;
+    color:#ef6f91;
+    font-size:32px;
+    line-height:1.3;
+}
+
+.mypage-card > p{
+    margin:0 0 24px;
+    text-align:center;
+    color:#888;
+    font-size:15px;
+}
+
+.mypage-card hr{
+    height:1px;
+    margin:0 0 24px;
+    border:0;
+    background:#f2dde5;
+}
+
+.mypage-table{
+    width:100%;
+    overflow:hidden;
+    border-collapse:separate;
+    border-spacing:0;
+    border:1px solid #f2dde5;
+    border-radius:16px;
+}
+
+.mypage-table th,
+.mypage-table td{
+    height:58px;
+    padding:14px 22px;
+    border-bottom:1px solid #f5e6eb;
+}
+
+.mypage-table tr:last-child th,
+.mypage-table tr:last-child td{
+    border-bottom:0;
+}
+
+.mypage-table th{
+    width:155px;
+    background:#fff8fa;
+    color:#777;
+    font-size:15px;
+    font-weight:700;
+    text-align:left;
+}
+
+.mypage-table td{
+    color:#333;
+    font-size:16px;
+    font-weight:600;
+}
+
+.mypage-btn{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-top:32px;
+}
+
+.mypage-btn form{
+    margin:0;
+}
+
+.mypage-btn button{
+    min-width:150px;
+    height:50px;
+    border-radius:25px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.update-btn{
+    border:0;
+    background:linear-gradient(135deg,#ef6f91 0%,#d94b73 100%);
+    color:#fff;
+    box-shadow:0 8px 18px rgba(217,75,115,.18);
+}
+
+.delete-btn{
+    border:1px solid #ef6f91;
+    background:#fff;
+    color:#ef6f91;
+}
+
+.mypage-btn button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(217,75,115,.16);
+}
+
+/* 마이페이지 입력란 및 드롭다운 분홍 테마 */
+.mypage-select,
+.mypage-table input{
+    width:100%;
+    min-height:44px;
+    padding:0 12px;
+    border:1px solid #f2dde5;
+    border-radius:10px;
+    color:#333;
+    background:#fff;
+    font-size:15px;
+    outline:none;
+}
+
+.mypage-select:focus,
+.mypage-table input:focus{
+    border-color:#ef6f91;
+    box-shadow:0 0 0 3px rgba(239,111,145,.10);
+}
+
+@media (max-width:768px){
+    .login-card,
+    .password-card{
+        width:100%;
+        padding:30px 20px;
+    }
+
+    .mypage-bg{
+        align-items:flex-start;
+        padding:35px 15px;
+    }
+
+    .mypage-card{
+        padding:32px 20px;
+        border-radius:18px;
+    }
+
+    .mypage-card h1{
+        font-size:26px;
+    }
+
+    .mypage-table,
+    .mypage-table tbody,
+    .mypage-table tr,
+    .mypage-table th,
+    .mypage-table td{
+        display:block;
+        width:100%;
+    }
+
+    .mypage-table th{
+        height:auto;
+        padding:10px 14px 4px;
+        border-bottom:0;
+        border-radius:0;
+        background:#fff;
+        color:#ef6f91;
+    }
+
+    .mypage-table td{
+        height:auto;
+        padding:4px 14px 12px;
+        border-bottom:1px solid #f5e6eb;
+    }
+
+    .mypage-table tr:last-child td{
+        border-bottom:0;
+    }
+
+    .mypage-btn{
+        flex-direction:column;
+    }
+
+    .mypage-btn button{
+        width:100%;
+    }
+}
+
+
+/* ================= BOARD WORD KANJI ================= */
+
+.board-box,
+.board-view,
+.kanji-view{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.board-box h1,
+.board-view h1,
+.kanji-view h1{
+    text-align:center;
+    color:#ef6f91;
+    margin-bottom:30px;
+}
+
+.category{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.category button{
+    border:0;
+    background:#fff3f6;
+    padding:10px 25px;
+    border-radius:25px;
+    margin:5px;
+}
+
+.board-search{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:30px 0;
+}
+
+.board-search input{
+    width:400px;
+    height:45px;
+    border:1px solid #ecd6df;
+    border-radius:25px;
+    padding:0 20px;
+}
+
+.board-search button,
+.write-btn,
+.view-btn button{
+    border:0;
+    background:#ef6f91;
+    color:white;
+    padding:12px 25px;
+    border-radius:25px;
+}
+
+
+/* TABLE */
+
+.board-table,
+.kanji-view-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.board-table th,
+.kanji-view-table th{
+    background:#fff3f6;
+}
+
+.board-table th,
+.board-table td,
+.kanji-view-table th,
+.kanji-view-table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #f3e3e8;
+}
+
+
+/* DETAIL */
+
+.view-title{
+    font-size:25px;
+    font-weight:bold;
+    padding:20px;
+}
+
+.view-info{
+    color:#888;
+    padding:15px;
+}
+
+.view-content{
+    min-height:250px;
+    padding:30px;
+    line-height:1.8;
+}
+
+.view-btn{
+    text-align:center;
+    margin-top:30px;
+}
+
+
+/* COMMENT */
+
+.comment-area{
+    margin-top:40px;
+}
+
+.comment-write{
+    display:flex;
+    gap:10px;
+}
+
+.comment-write input{
+    flex:1;
+    height:45px;
+    border-radius:20px;
+    border:1px solid #ddd;
+    padding:0 20px;
+}
+
+.comment{
+    padding:15px;
+    border-bottom:1px solid #eee;
+}
+
+
+/* FOOTER */
+
+.footer{
+    background:#fff0f4;
+    margin-top:50px;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.footer h3{
+    color:#ef6f91;
+    font-size:1.8rem;
+    margin-bottom:10px;
+}
+
+.footer p{
+    color:#666;
+}
+
+.footer-menu{
+    margin:20px 0;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-menu a{
+    color:#ef6f91;
+    font-weight:600;
+}
+
+.copyright{
+    color:#999;
+    font-size:0.9rem;
+}
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+    .header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:20px;
+    }
+
+    .menu{
+        width:100%;
+        gap:16px 22px;
+    }
+
+    .header-right{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .search{
+        width:min(100%, 320px);
+    }
+
+    .search input{
+        width:100%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        width:90%;
+    }
+
+    .login-card,
+    .password-card{
+        width:90%;
+    }
+
+    .mypage-card{
+        width:90%;
+    }
+}
+
+
+/* ===========================
+   메인 하단 게시판
+=========================== */
+
+.main-bottom{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:30px;
+    width:calc(100% - 40px);
+    max-width:1200px;
+    margin:0 auto 60px;
+}
+
+.main-box{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    border:1px solid #f7e1ea;
+}
+
+.main-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#ef6f91;
+    gap:10px;
+}
+
+.main-title a{
+    font-size:14px;
+    color:#999;
+}
+
+.main-list{
+    list-style:none;
+}
+
+.main-list li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+}
+
+.main-list li:last-child{
+    border:none;
+}
+
+.main-list a{
+    color:#444;
+    transition:.2s;
+    flex:1;
+    min-width:0;
+}
+
+.main-list a:hover{
+    color:#ef6f91;
+}
+
+.main-date{
+    color:#999;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+@media(max-width:900px){
+    .main-bottom{
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* ===========================
+   Manner Banner (Hero Image)
+=========================== */
+
+.manner-banner{
+    position:relative;
+    width:100%;
+    background:#fff5f8;
+    padding:10px 20px 0;
+    border-bottom:1px solid #f5dfe6;
+}
+
+.manner-banner img{
+    width:100%;
+    max-width:1200px;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:18px;
+    object-fit:cover;
+    box-shadow:0 10px 25px rgba(239, 111, 145, 0.12);
+}
+
+.manner-text{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
+    z-index:1;
+    font-size:clamp(1.3rem, 2vw, 2.2rem);
+    font-weight:800;
+    color:#fff;
+    text-shadow:0 2px 12px rgba(0,0,0,0.25);
+    letter-spacing:-0.02em;
+    white-space:nowrap;
+}
+
+
+/* ===========================
+   공지사항 작성 폼 스타일
+=========================== */
+
+.write-card{
+    width:min(900px, 100%);
+    background:white;
+    padding:45px 40px;
+    border-radius:30px;
+    border:1px solid #f8dfe7;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.write-card h1{
+    text-align:center;
+    color:#ef6f91;
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.write-card p{
+    text-align:center;
+    color:#888;
+    margin:10px 0 25px;
+}
+
+.write-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.write-table th,
+.write-table td{
+    padding:18px 12px;
+    border-top:1px solid #f3e3e8;
+    vertical-align:top;
+}
+
+.write-table th{
+    width:120px;
+    text-align:left;
+    color:#555;
+    font-size:16px;
+    font-weight:700;
+    background:#fff8fa;
+    padding-left:18px;
+}
+
+.write-table td{
+    padding-left:18px;
+}
+
+.write-input,
+.write-textarea{
+    width:100%;
+    border:1px solid #ecd6df;
+    border-radius:18px;
+    padding:14px 18px;
+    font-size:16px;
+    color:#333;
+    background:#fff;
+    transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.write-input{
+    height:55px;
+}
+
+.write-textarea{
+    min-height:220px;
+    resize:vertical;
+    line-height:1.7;
+}
+
+.write-input:focus,
+.write-textarea:focus{
+    border-color:#ef6f91;
+    outline:none;
+    box-shadow:0 0 0 4px rgba(239, 111, 145, 0.08);
+}
+
+.board-btn-area{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-top:32px;
+    flex-wrap:wrap;
+}
+
+.board-btn-area .main-btn,
+.board-btn-area .sub-btn{
+    width:180px;
+    height:50px;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.board-btn-area .main-btn{
+    border:0;
+    background:linear-gradient(135deg, #ef6f91 0%, #f08aa6 100%);
+    color:white;
+    box-shadow:0 8px 18px rgba(239, 111, 145, 0.18);
+}
+
+.board-btn-area .sub-btn{
+    background:white;
+    color:#ef6f91;
+    border:1px solid #ef6f91;
+}
+
+.board-btn-area .main-btn:hover,
+.board-btn-area .sub-btn:hover{
+    transform:translateY(-1px);
+}
+
+@media (max-width: 768px){
+    .write-card{
+        padding:30px 20px;
+    }
+
+    .write-table,
+    .write-table tbody,
+    .write-table tr,
+    .write-table th,
+    .write-table td{
+        display:block;
+        width:100%;
+    }
+
+    .write-table th{
+        border-top:none;
+        border-right:none;
+        background:#fff8fa;
+        padding-bottom:10px;
+    }
+
+    .write-table td{
+        padding-top:10px;
+        padding-bottom:16px;
+    }
+
+    .board-btn-area{
+        flex-direction:column;
+    }
+
+    .board-btn-area .main-btn,
+    .board-btn-area .sub-btn{
+        width:100%;
+    }
+}
+
+
+/* =========================
+   관리자 - 단어/한자 등록 탭
+========================= */
+
+.admin-tab{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.admin-tab button{
+    min-width:140px;
+    height:44px;
+    border:1px solid #efb7c7;
+    border-radius:999px;
+    background:#fff;
+    color:#c94b70;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.admin-tab button:hover,
+.admin-tab button.active{
+    border-color:#ef6f91;
+    background:#ef6f91;
+    color:#fff;
+}
+
+
+/* =========================
+   Password Find
+   (login-card 와 함께 쓰는 경우)
+========================= */
+
+.login-bg:has(.password-find-card) {
+    min-height: calc(100vh - 100px);
+    padding: 40px 16px;
+}
+
+.password-find-card.login-card {
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    padding: 38px 34px 32px;
+    border: 1px solid #f8dfe7;
+    border-radius: 24px;
+}
+
+.password-find-card.login-card h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.password-find-card.login-card p {
+    margin: 0;
+    color: #777;
+    font-size: 15px;
+}
+
+.password-find-card.login-card .line {
+    width: 100%;
+    height: 1px;
+    margin: 20px 0 24px;
+    border: 0;
+    border-top: 1px solid #f1dfe6;
+    background: transparent;
+}
+
+.password-find-btn.main-btn {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    margin: 6px 0 0;
+    border: 0;
+    border-radius: 12px;
+}
+
+.password-find-card .bottom-link {
+    width: 100%;
+    margin-top: 22px;
+    text-align: center;
+}
+
+.password-find-field .login-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #ecd6df;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 16px;
+}
+
+.password-find-field .login-input:focus {
+    border-color: #ef6f91;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(239, 111, 145, 0.12);
+}
+
+@media (max-width: 600px) {
+    .login-bg:has(.password-find-card) {
+        align-items: flex-start;
+        padding: 24px 14px;
+    }
+
+    .password-find-card.login-card {
+        max-width: 100%;
+        padding: 30px 20px 26px;
+    }
+
+    .password-find-card.login-card h1 {
+        font-size: 27px;
+    }
+}
+
+
+/* =========================
+   Password Find Dedicated Styles
+========================= */
+
+.password-find-bg {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background: linear-gradient(135deg, #fff8fa 0%, #ffeef4 100%);
+}
+
+.password-find-card {
+    box-sizing: border-box;
+    width: 460px;
+    max-width: 100%;
+    padding: 38px 34px 32px;
+    background: #fff;
+    border: 1px solid #f8dfe7;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(196, 85, 121, 0.12);
+}
+
+.password-find-card h1 {
+    margin: 0 0 10px;
+    color: #ef6f91;
+    font-size: 34px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.password-find-card > p {
+    margin: 0;
+    color: #777;
+    font-size: 15px;
+    text-align: center;
+}
+
+.password-find-line {
+    width: 100%;
+    height: 1px;
+    margin: 20px 0 24px;
+    background: #f1dfe6;
+}
+
+.password-find-form {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.password-find-field {
+    width: 100%;
+    margin: 0 0 16px;
+}
+
+.password-find-field label {
+    display: block;
+    width: 100%;
+    margin: 0 0 7px 2px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.password-find-field input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #ecd6df;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    font-size: 16px;
+    outline: none;
+}
+
+.password-find-field input:focus {
+    border-color: #ef6f91;
+    box-shadow: 0 0 0 3px rgba(239, 111, 145, 0.12);
+}
+
+.password-find-form button {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin: 6px 0 0;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ef6f91 0%, #d94b73 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-find-bottom {
+    width: 100%;
+    margin-top: 22px;
+    text-align: center;
+}
+
+.password-find-bottom a {
+    color: #ef6f91;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .password-find-bg {
+        align-items: flex-start;
+        min-height: calc(100vh - 100px);
+        padding: 24px 14px;
+    }
+
+    .password-find-card {
+        width: 100%;
+        padding: 30px 20px 26px;
+    }
+
+    .password-find-card h1 {
+        font-size: 27px;
+    }
+}
+
+
+/* =========================
+   아이디 중복 확인 (회원가입)
+========================= */
+
+.id-check-group {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.id-check-group .login-input {
+    margin-bottom: 8px;
+}
+
+.id-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.id-check-input {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 8px;
+}
+
+.id-check-btn {
+    height: 52px;
+    min-width: 104px;
+    padding: 0 14px;
+    border: 1px solid #ef6f91;
+    border-radius: 12px;
+    background: #fff;
+    color: #d94b73;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.id-check-btn:hover {
+    background: #fff1f5;
+    border-color: #d94b73;
+}
+
+.id-check-result {
+    display: block;
+    width: 100%;
+    height: 30px;
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 0.88rem;
+    text-align: right;
+    outline: none;
+}
+
+.id-check-result.result-available {
+    color: #2f9460;
+}
+
+.id-check-result.result-unavailable {
+    color: #d94b73;
+}
+
+@media (max-width: 480px) {
+    .id-check-row {
+        gap: 8px;
+    }
+
+    .id-check-btn {
+        min-width: 92px;
+        padding: 0 10px;
+        font-size: 0.85rem;
+    }
+}
+
+/* 회원가입 입력칸 균형 간격 */
+.join-form .id-check-group,
+.join-form .login-input,
+.join-form .login-select {
+    margin-top: 0;
+}
+
+.join-form .id-check-group {
+    margin-bottom: 12px;
+}
+
+.join-form .id-check-group .login-input {
+    margin-bottom: 0;
+}
+
+.join-form > .login-input,
+.join-form > .login-select {
+    margin-bottom: 12px;
+}
+
+
+/* =========================
+   Kanji List
+========================= */
+
+.kanji-box {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #f2dde5;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(196, 85, 121, 0.10);
+    padding: 36px 40px;
+}
+
+.kanji-box h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    color: #ef6f91;
+    font-size: 32px;
+    line-height: 1.25;
+}
+
+.kanji-box > p {
+    margin: 0;
+    color: #777;
+}
+
+.kanji-box > p:nth-of-type(2) {
+    margin: 18px 0 10px;
+    color: #555;
+    font-weight: 700;
+}
+
+.kanji-level {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0 12px;
+    text-align: center;
+}
+
+.kanji-level button,
+.kanji-search button {
+    height: 42px;
+    border: 1px solid #efb7c7;
+    border-radius: 999px;
+    background: #fff;
+    color: #c94b70;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.kanji-level button {
+    min-width: 74px;
+    height: 50px;
+    margin: 5px;
+    padding: 0 18px;
+}
+
+.kanji-level button:hover {
+    border-color: #ef6f91;
+    background: #ef6f91;
+    color: #fff;
+}
+
+/* 선택된 레벨 버튼 (현재 JLPT 등급 유지 표시) */
+.kanji-level button.active,
+.kanji-level button.active:hover {
+    border-color: #ef6f91;
+    background: #ef6f91;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(239, 111, 145, 0.25);
+}
+
+.kanji-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 580px;
+    margin: 0 auto 2px;
+}
+
+/* 검색 폼: 입력창 + 검색 버튼을 한 줄로 */
+.kanji-search form {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.kanji-search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #ecd6df;
+    border-radius: 999px;
+    background: #fff;
+    color: #333;
+    padding: 0 18px;
+    outline: none;
+}
+
+.kanji-search input:focus {
+    border-color: #ef6f91;
+    box-shadow: 0 0 0 3px rgba(239, 111, 145, 0.10);
+}
+
+.kanji-search button {
+    min-width: 82px;
+    height: 50px;
+    padding: 0 18px;
+    background: #ef6f91;
+    border-color: #ef6f91;
+    color: #fff;
+}
+
+.kanji-search button:hover {
+    background: #d94b73;
+    border-color: #d94b73;
+}
+
+/* 검색 옆 관리자 톱니바퀴 (manager 로그인 시에만 표시) */
+.gear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: #fff5f8;
+    color: #d94b73;
+    border: 1px solid #ef8499;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    transition: all .2s ease;
+}
+
+.gear-btn:hover {
+    background: #ef6f91;
+    color: #fff;
+    transform: rotate(60deg);
+    box-shadow: 0 8px 18px rgba(217, 75, 115, 0.18);
+}
+
+.kanji-table {
+    width: 100%;
+    margin: 10px 0 24px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #f2dde5;
+    border-radius: 16px;
+    table-layout: auto;
+}
+
+.kanji-table th,
+.kanji-table td {
+    box-sizing: border-box;
+    height: 58px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f5e6eb;
+    border-right: 1px solid #f8edf1;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.kanji-table th:last-child,
+.kanji-table td:last-child {
+    border-right: 0;
+}
+
+.kanji-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.kanji-table th {
+    background: #fff5f8;
+    color: #777;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.kanji-table td {
+    color: #444;
+    font-size: 15px;
+}
+
+.kanji-table tr:nth-child(even) td {
+    background: #fffdfd;
+}
+
+.kanji-table td:nth-child(2) {
+    color: #d94b73;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* PAGE */
+
+.paging {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.paging a {
+    min-width: 38px;
+    height: 38px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px;
+    padding: 0 10px;
+    border: 1px solid #f1d8e0;
+    border-radius: 10px;
+    background: #fff;
+    color: #777;
+    font-weight: 700;
+}
+
+.paging a:hover {
+    border-color: #ef6f91;
+    color: #d94b73;
+}
+
+.paging a.active {
+    border-color: #ef6f91;
+    background: #ef6f91;
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .kanji-box {
+        padding: 28px 24px;
+    }
+
+    .kanji-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .kanji-table th,
+    .kanji-table td {
+        min-width: 90px;
+    }
+
+    .kanji-table th:nth-child(5),
+    .kanji-table td:nth-child(5),
+    .kanji-table th:nth-child(6),
+    .kanji-table td:nth-child(6) {
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+    }
+
+    .kanji-box {
+        padding: 22px 14px;
+        border-radius: 18px;
+    }
+
+    .kanji-box h1 {
+        font-size: 26px;
+    }
+
+    .kanji-level {
+        flex-wrap: wrap;
+    }
+
+    .kanji-level button {
+        flex: 1;
+        min-width: 64px;
+        padding: 0 10px;
+    }
+
+    .kanji-search {
+        width: 100%;
+    }
+
+    .kanji-search button {
+        min-width: 70px;
+    }
+
+    .gear-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .paging a {
+        min-width: 36px;
+        height: 36px;
+    }
+}
+
+
+
+/* =========================
+   Admin - 회원 관리
+   (style.css 의 분홍 테마와 동일)
+========================= */
+
+.admin-box {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #f2dde5;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(196, 85, 121, 0.10);
+    padding: 36px 40px;
+}
+
+.admin-box h1 {
+    margin: 0 0 6px;
+    text-align: center;
+    color: #ef6f91;
+    font-size: 32px;
+    line-height: 1.25;
+}
+
+.admin-sub {
+    margin: 0 0 26px;
+    text-align: center;
+    color: #888;
+    font-size: 15px;
+}
+
+/* ---------- 요약 카드 ---------- */
+
+.admin-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 18px 12px;
+    background: #fff8fa;
+    border: 1px solid #f5e6eb;
+    border-radius: 16px;
+}
+
+.summary-label {
+    font-size: 14px;
+    color: #777;
+    font-weight: 600;
+}
+
+.summary-num {
+    font-size: 30px;
+    font-weight: 700;
+    color: #d94b73;
+    line-height: 1.2;
+}
+
+.summary-num.ok   { color: #2f9460; }
+.summary-num.exit { color: #999; }
+
+/* ---------- 검색 ---------- */
+
+.admin-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto 26px;
+}
+
+.admin-search select,
+.admin-search input[type="text"] {
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #ecd6df;
+    border-radius: 999px;
+    background: #fff;
+    color: #333;
+    padding: 0 18px;
+    font-size: 15px;
+    outline: none;
+}
+
+.admin-search select {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.admin-search input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-search select:focus,
+.admin-search input[type="text"]:focus {
+    border-color: #ef6f91;
+    box-shadow: 0 0 0 3px rgba(239, 111, 145, 0.10);
+}
+
+.admin-search button {
+    flex-shrink: 0;
+    min-width: 82px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: #ef6f91;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.admin-search button:hover {
+    background: #d94b73;
+    transform: translateY(-1px);
+}
+
+/* ---------- 테이블 ---------- */
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #f2dde5;
+    border-radius: 16px;
+}
+
+.admin-table th,
+.admin-table td {
+    box-sizing: border-box;
+    height: 54px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f5e6eb;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    background: #fff5f8;
+    color: #777;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-table td {
+    color: #444;
+    font-size: 15px;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table tbody tr:hover td {
+    background: #fffafc;
+}
+
+/* 탈퇴 회원 행 (전체 보기 / 탈퇴만 보기 일 때) */
+.admin-table tr.row-exit td {
+    color: #aaa;
+    background: #fafafa;
+    text-decoration: line-through;
+    text-decoration-color: #ddd;
+}
+
+.admin-table tr.row-exit td:last-child {
+    text-decoration: none;
+}
+
+.admin-empty {
+    padding: 50px 0 !important;
+    color: #999 !important;
+}
+
+/* ---------- 상태 뱃지 ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.badge-ok {
+    background: #e8f6ee;
+    color: #2f9460;
+}
+
+.badge-exit {
+    background: #f1f1f1;
+    color: #888;
+}
+
+/* ---------- 반응형 ---------- */
+
+@media (max-width: 768px) {
+    .admin-box {
+        padding: 26px 16px;
+        border-radius: 18px;
+    }
+
+    .admin-box h1 {
+        font-size: 26px;
+    }
+
+    .admin-summary {
+        gap: 8px;
+    }
+
+    .summary-num {
+        font-size: 24px;
+    }
+
+    .admin-search {
+        flex-wrap: wrap;
+    }
+
+    .admin-search select,
+    .admin-search input[type="text"] {
+        flex: 1 1 100%;
+    }
+
+    .admin-search button {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* =========================
+   헤더 - 관리자 버튼
+========================= */
+
+.admin-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    background:#fff5f8;
+    color:#d94b73;
+    border:1px solid #ef8499;
+    border-radius:50%;
+    font-size:16px;
+    line-height:1;
+    flex-shrink:0;
+    transition:all .2s ease;
+}
+
+.admin-btn:hover{
+    background:#ef6f91;
+    color:#fff;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(217, 75, 115, 0.18);
+}
+
+/* =========================
+   커뮤니티 목록 (style.css 맨 아래에 추가)
+   기존 .board-box, .category, .board-search, .board-table, .write-btn, .paging 위에 덮어쓰는 보강 스타일
+========================= */
+
+/* ---------- 카테고리 버튼 ---------- */
+
+.category button {
+    cursor: pointer;
+    color: #c94b70;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.category button:hover {
+    background: #ffe3ec;
+}
+
+/* 선택된 카테고리 */
+.category button.current,
+.category button.current:hover {
+    background: #ef6f91;
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(239, 111, 145, 0.25);
+}
+
+
+/* ---------- 검색 ---------- */
+
+.board-search input {
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.board-search input:focus {
+    border-color: #ef6f91;
+    box-shadow: 0 0 0 3px rgba(239, 111, 145, 0.10);
+}
+
+.board-search button {
+    cursor: pointer;
+    font-weight: 700;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.board-search button:hover {
+    background: #d94b73;
+    transform: translateY(-1px);
+}
+
+
+/* ---------- 게시글 표 ---------- */
+
+.board-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid #f2dde5;
+    border-radius: 16px;
+}
+
+.board-table th {
+    color: #777;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.board-table td {
+    color: #555;
+    font-size: 15px;
+}
+
+/* 제목은 왼쪽 정렬 */
+.board-table td.board-title {
+    text-align: left;
+}
+
+.board-table td.board-title a {
+    color: #444;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.board-table td.board-title a:hover {
+    color: #ef6f91;
+}
+
+/* 번호, 작성자, 날짜, 조회는 줄바꿈 없이 */
+.board-table td:not(.board-title) {
+    white-space: nowrap;
+}
+
+.board-table tr:hover td {
+    background: #fffafc;
+}
+
+.board-table tr:last-child td {
+    border-bottom: 0;
+}
+
+/* 게시글이 없을 때 */
+.board-table td.board-empty {
+    padding: 50px 0;
+    color: #999;
+    text-align: center;
+}
+
+
+/* ---------- 글쓰기 버튼 ---------- */
+
+.board-write {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.write-btn {
+    display: inline-block;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.write-btn:hover {
+    background: #d94b73;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(217, 75, 115, 0.18);
+}
+
+
+/* ---------- 모바일 ---------- */
+
+@media (max-width: 768px) {
+
+    .board-box {
+        padding: 28px 16px;
+        border-radius: 22px;
+    }
+
+    .category button {
+        padding: 8px 16px;
+    }
+
+    .board-search input {
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .board-table th,
+    .board-table td {
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+}
